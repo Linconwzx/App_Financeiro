@@ -1,20 +1,32 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import Home from './views/Home';
+import Dolar from './views/Dolar';
+import Euro from './views/Euro';
+import Investimento from './views/Investimento';
+import Financiamento from './views/Financiamento';
+
+export type RootStackParamList = {
+  Home: undefined;
+  Dolar: undefined;
+  Euro: undefined;
+  Investimento: undefined;
+  Financiamento: undefined;
+};
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="Home">
+        <Stack.Screen name="Home" component={Home} />
+        <Stack.Screen name="Dolar" component={Dolar} />
+        <Stack.Screen name="Euro" component={Euro} />
+        <Stack.Screen name="Financiamento" component={Financiamento} />
+        <Stack.Screen name="Investimento" component={Investimento} />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
